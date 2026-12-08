@@ -65,6 +65,11 @@ def main():
             pages[name] = parser.selects
 
         def translate(raw, scope):
+            if scope == 'output' and lang == 'en':
+                if raw == 'Compositing':
+                    return 'PGM'
+                if raw == 'Local Director':
+                    return 'Director View'
             if scope == 'peripheral' and raw == 'none':
                 return 'None' if lang == 'en' else '无'
             if scope == 'trackerdebug' and raw == 'Custom':

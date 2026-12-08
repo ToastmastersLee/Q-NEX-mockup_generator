@@ -1,0 +1,69 @@
+{
+  "release": "2026-12-08 LCS Web V2 meeting preview",
+  "status": "preview-only; OEM workbook unchanged",
+  "workbook": {
+    "file": "嵌入式录播系统_WebUI_中英文词条对照表_按页面整理版.xlsx",
+    "sha256": "d3b1feb42e3d1adcf8df668d99744a9906147f8659c5c8c0d7beb6dce0ac47a3",
+    "worksheet": "xl/worksheets/sheet1.xml",
+    "keyColumn": "B",
+    "originalEnglishColumn": "D",
+    "proposedEnglishColumn": "E"
+  },
+  "writeback": "Confirm approved wording and verify workbook sheet, key, row and current D/E values before editing a copy of the original. If the workbook differs, re-resolve by key and review existing E instead of writing by old row. Do not change D, keys, output routing or toggle behavior. Re-import and reconcile overrides after approved applied values are confirmed.",
+  "changes": {
+    "input.colName": {
+      "factoryKey": "project.input.userName",
+      "row": 991,
+      "cell": "E991",
+      "englishBefore": "UserName",
+      "originalD": "UserName",
+      "englishPreview": "Username",
+      "reason": "IPC authentication field next to Password."
+    },
+    "output.compositeView": {
+      "factoryKey": "project.output.compositing",
+      "row": 1017,
+      "cell": "E1017",
+      "englishBefore": "Compositing",
+      "originalD": "Compositing",
+      "englishPreview": "PGM",
+      "reason": "Default program picture in the recording preview. Does not alter routing or rename other compositing controls."
+    },
+    "output.localDirector": {
+      "factoryKey": "project.output.localDirector",
+      "row": 1018,
+      "cell": "E1018",
+      "englishBefore": "Director Interface",
+      "originalD": "Local Director",
+      "englishPreview": "Director View",
+      "reason": "Local director screen. This label does not imply touch input."
+    },
+    "output.defaultBrightness": {
+      "factoryKey": "project.output.defaultBrightness",
+      "row": 1035,
+      "cell": "E1035",
+      "englishBefore": "Default BRT",
+      "originalD": "Default BRT",
+      "englishPreview": "Default Brightness",
+      "reason": "Spell out BRT; keep the existing preset unchanged."
+    },
+    "output.extendedBrightness": {
+      "factoryKey": "project.output.extendedBrightness",
+      "row": 1036,
+      "cell": "E1036",
+      "englishBefore": "Extended BRT",
+      "originalD": "Extended BRT",
+      "englishPreview": "Extended Brightness",
+      "reason": "Spell out BRT; keep the existing preset unchanged."
+    },
+    "audio.audioProcessing": {
+      "factoryKey": "project.audio.allBypass",
+      "row": 1101,
+      "cell": "E1101",
+      "englishBefore": "AllByPass",
+      "originalD": "AllByPass",
+      "englishPreview": "Built-in Audio Processing",
+      "reason": "Checked (default) enables internal processing; unchecking bypasses it. No behavior change."
+    }
+  }
+}

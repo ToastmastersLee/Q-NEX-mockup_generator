@@ -8,7 +8,7 @@
     "colDigitalAudioInput": "Digital audio input",
     "ipcSearch": "IP Camera Search",
     "colSeq": "Number",
-    "colName": "UserName",
+    "colName": "Username",
     "colPassword": "Password",
     "colAuth": "Authenticate",
     "colStatus": "Status",

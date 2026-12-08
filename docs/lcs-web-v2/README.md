@@ -2,6 +2,10 @@
 
 跨项目发布及新 AI 会话请先读：[GitHub Pages 发布指南（含完整命令和新项目迁移步骤）](GITHUB-PAGES-PUBLISHING-GUIDE.md)。
 
+## 2026-12-08 会议预览词条
+
+[Excel 回填清单](MEETING-20261208-EXCEL-WRITEBACK.json)记录 6 个只改英文界面文案的词条，以及原厂 key、原表行、目标 E 列、旧文案和预览文案。它是 V2 的生成覆盖层，原始导入词表不变。普通录播预览默认 HDMI OUT1 为 PGM、OUT2 为 Director View；这不是特殊模式的固定端口映射。UVC、下拉可编辑性和音频开关逻辑不变。本次没有编辑 Excel 或固件。
+
 ## 2026-10-30 上线验收完成
 
 [客户预览](https://toastmasterslee.github.io/q/lcs/?page=output&lang=en)已更新，公开提交 `f32ce40c089083d22265db9768c1cd64c14b1991`；[Pages 工作流](https://github.com/ToastmastersLee/q/actions/runs/40870854726)成功。7 个站点文件公网哈希匹配，6 个原有入口内容检查通过，144 个其他公开文件保持不变。线上 UVC、矩阵、中文互动分辨率及中英文切换抽查通过；Console 未见错误。详见 validation 内本次记录。
@@ -81,7 +85,7 @@ npm run build:lcs-web-v2
 
 见 [菜单与补全记录](MENU-COVERAGE.md)。主要增加六种字体、左右滚动、Protocol 4、显示超时的 2/15 分钟、HDMI 信号开机、定时上传时间字段，以及用户管理和基础抠像弹窗。
 
-保持短标签：`Semi-auto`、`Auto`、`REC`、`LIVE`、`Set`、`Recall`。输出菜单分别显示 `Compositing`、`PGM`、`Director Interface`；显示设置中的视频层仍为 `Film Video`。这几项根据不同原厂 key 取值，不能机械合并。
+保持短标签：`Semi-auto`、`Auto`、`REC`、`LIVE`、`Set`、`Recall`。2026-10-30 历史预览的输出菜单分别显示 `Compositing`、`PGM`、`Director Interface`；显示设置中的视频层仍为 `Film Video`。这几项根据不同原厂 key 取值，不能机械合并。
 
 分辨率和部分时长列表仍沿用旧版可见选项，原因与缺口逐项登记。IPC/USB 为动态设备列表，当前保留空状态。V3 已明确独立 Board 源不适用于 LCS810：保留灰色的历史行、禁用对应条件，源对中不提供 Board 组合。此改动仅限新版。
 

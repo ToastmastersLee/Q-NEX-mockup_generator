@@ -4,7 +4,7 @@
     "audioMode": "Audio Mode",
     "builtinAudioMode": "Internal Audio",
     "externalAudioMode": "External Audio",
-    "audioProcessing": "AllByPass",
+    "audioProcessing": "Built-in Audio Processing",
     "amplification": "Sound Reinforcement",
     "feedbackSuppression": "Feedback Suppression",
     "tipFeedback": "Tip: Available only when Sound Reinforcement is enabled.",

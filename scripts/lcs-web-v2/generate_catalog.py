@@ -30,6 +30,17 @@ def main():
     factory = {}
     for path in (DOCS / 'catalog').glob('*.json'):
         factory.update(read(path))
+    ledger = read(DOCS / 'MEETING-20261208-EXCEL-WRITEBACK.json')
+    overrides = ledger['changes']
+    for control, entry in overrides.items():
+        namespace, key = control.split('.', 1)
+        factory_key = read(DOCS / 'bindings' / f'{namespace}.json').get(key)
+        if factory_key != entry['factoryKey']:
+            raise ValueError(f'Meeting preview binding moved: {control}')
+        source = factory[factory_key]
+        if source['row'] != entry['row'] or source['original'] != entry['originalD'] or source['en'] not in (entry['englishBefore'], entry['englishPreview']):
+            raise ValueError(f'Meeting preview source changed; reconcile workbook by key: {factory_key}')
+
     coverage = {key: {'status': value['status'], 'controls': []} for key, value in factory.items()}
     counts = {'boundControls': 0, 'supplementaryControls': 0}
     # Validate the complete binding set before writing any runtime dictionary.
@@ -52,7 +63,8 @@ def main():
         for key, factory_key in bindings.items():
             source = factory[factory_key]
             for language in dictionary:
-                assign(dictionary[language], key, source[language])
+                override = overrides.get(f'{namespace}.{key}', {})
+                assign(dictionary[language], key, override.get('englishPreview', source[language]) if language == 'en' else source[language])
             coverage[factory_key]['controls'].append(f'{namespace}.{key}')
             counts['boundControls'] += 1
         for key, text in supplementary.items():

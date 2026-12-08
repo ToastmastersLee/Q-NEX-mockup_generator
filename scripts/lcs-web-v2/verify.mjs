@@ -19,6 +19,8 @@ for (const file of fs.readdirSync(`${docs}/catalog`)) Object.assign(catalog, rea
 const source = read(`${docs}/source.json`);
 assert.equal(Object.keys(catalog).length, source.entries);
 assert.equal(new Set(Object.values(catalog).map(e => e.group)).size, 38);
+const ledger = read(`${docs}/MEETING-20261208-EXCEL-WRITEBACK.json`);
+const remainingOverrides = new Set(Object.keys(ledger.changes));
 let bound = 0, supplementary = 0;
 for (const file of fs.readdirSync(`${docs}/bindings`)) {
   const namespace = file.slice(0, -5);
@@ -27,7 +29,18 @@ for (const file of fs.readdirSync(`${docs}/bindings`)) {
   for (const [key, factoryKey] of Object.entries(bindings)) {
     const expected = catalog[factoryKey];
     assert.ok(expected, `Missing factory key: ${factoryKey}`);
-    for (const lang of ['en', 'zh']) assert.equal(get(dictionary[lang], key), expected[lang], `${namespace}.${key}/${lang}`);
+    const control = `${namespace}.${key}`;
+    const override = ledger.changes[control];
+    if (override) {
+      assert.equal(override.factoryKey, factoryKey);
+      assert.equal(override.row, expected.row);
+      assert.equal(override.cell, `E${expected.row}`);
+      assert.equal(override.originalD, expected.original);
+      assert.ok([override.englishBefore, override.englishPreview].includes(expected.en));
+      remainingOverrides.delete(control);
+    }
+    assert.equal(get(dictionary.en, key), override?.englishPreview ?? expected.en, `${control}/en`);
+    assert.equal(get(dictionary.zh, key), expected.zh, `${control}/zh`);
     if (expected.status === 'pending') assert.equal(expected.en, expected.original, `Pending value changed: ${factoryKey}`);
     bound++;
   }
@@ -40,7 +53,14 @@ for (const file of fs.readdirSync(`${docs}/bindings`)) {
 }
 
 const output = read(`${app}/i18n/pages/output.json`).en;
-assert.equal(output.compositeView, 'Compositing');
+assert.equal(remainingOverrides.size, 0, 'Unbound meeting preview override');
+assert.equal(output.compositeView, 'PGM');
+assert.equal(output.localDirector, 'Director View');
+assert.equal(output.sources.film, 'PGM');
+assert.equal(output.defaultBrightness, 'Default Brightness');
+assert.equal(output.extendedBrightness, 'Extended Brightness');
+assert.equal(read(`${app}/i18n/pages/audio.json`).en.audioProcessing, 'Built-in Audio Processing');
+assert.equal(read(`${app}/i18n/pages/input.json`).en.colName, 'Username');
 assert.equal(output.filmVideo, 'PGM');
 assert.equal(output.modalTabFilm, 'Film Video');
 assert.equal(read(`${app}/i18n/pages/main.json`).en.directorMode.semiAuto, 'Semi-auto');
